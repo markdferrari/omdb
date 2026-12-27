@@ -4,16 +4,16 @@
 [resource]
 script = ExtResource("1")
 room_id = "room_06"
-title = "The final trial"
-teaching_goal = "Use the familiar five-body allocation, then reach the final exit."
+title = "The Execution Cathedral"
+teaching_goal = "Get the gate open on the far bank."
 scene = ExtResource("2")
 next_room_id = ""
 camera_transform = Transform3D(0.70710678, -0.40860704, 0.57709642, 0, 0.81613759, 0.57785762, -0.70710678, -0.40860704, 0.57709642, 16, 16, 16)
 camera_size = 28.0
 playable_bounds = AABB(-12, 0, -6, 24, 4, 12)
 spawn = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -10, 0.05, 0)
-hazard_ids = PackedStringArray("anvil", "saw", "route_spikes")
+hazard_ids = PackedStringArray("anvil", "saw", "route_spikes", "crossing_anvil")
 plate_ids = PackedStringArray("exit_plate")
 exit_id = "exit"
 onboarding_cues = PackedStringArray("carry", "weight", "body_support", "saw", "anvil", "allocation")
-solution_record = "res://specs/001-six-room-slice/room-solutions.md"
+solution_record = "res://specs/003-dungeon-overhaul/room-solutions.md"

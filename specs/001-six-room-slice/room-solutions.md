@@ -1,5 +1,7 @@
 # Authored room solutions
 
+> Historical record. See [the dungeon overhaul](../003-dungeon-overhaul/validation.md) for current visuals, routes and verification.
+
 The user accepted the greybox and authorized room production on 2026-10-09. All six
 routes below now have ten consecutive fresh scripted completions within the cap. Rooms
 2–6 use actual movement, jump input, hazard deaths, pickup and validated placement with

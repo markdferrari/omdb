@@ -51,6 +51,7 @@ func set_open(value: bool, player: PlayerController = null) -> void:
 		$Label.text = "EXIT OPEN" if value else "EXIT LOCKED"
 		if _cosmetic != null:
 			_cosmetic.set_open(value)
+			$Label.modulate = Color("70ffd4") if value else Color("ff9578")
 	is_open = value
 
 func _ready() -> void:

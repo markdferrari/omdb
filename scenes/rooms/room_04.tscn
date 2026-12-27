@@ -32,22 +32,15 @@ mesh = SubResource("shelf_mesh")
 position = Vector3(0, 1.2, 0)
 billboard = 1
 font_size = 24
-text = "Observation shelf\nAn early body makes a step.\nKeep newer bodies for the exit."
+text = "LOOKOUT"
 [node name="Dressing" parent="." instance=ExtResource("art")]
-scale = Vector3(1.5, 1, 1)
-[node name="Teaching" type="Label3D" parent="."]
-position = Vector3(-8, 0.1, 5)
-billboard = 1
-font_size = 26
-outline_size = 8
-text = "04 — Out with the old\nKeep useful new bodies; your sixth contribution retires the oldest."
 [node name="ExitPlate" parent="." instance=ExtResource("plate")]
 position = Vector3(-7, 0, 3.5)
 plate_id = "exit_plate"
 caption = "EXIT PLATE"
 required_weight = 2
 [node name="Anvil" parent="." instance=ExtResource("anvil")]
-position = Vector3(-7, 0, -3.5)
+position = Vector3(-7, 0, -1.55)
 hazard_id = "anvil"
 [node name="RouteSpikes" parent="." instance=ExtResource("spikes")]
 position = Vector3(1, 0, 0)
