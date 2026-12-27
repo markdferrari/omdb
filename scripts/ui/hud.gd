@@ -1,4 +1,5 @@
 extends CanvasLayer
+var _caption_tween: Tween
 var _deaths: int = 0
 var _prompts: InputPrompts
 var _last_snapshot: Dictionary = {}
@@ -13,6 +14,11 @@ func _ready() -> void:
 	else:
 		_prompts = InputPrompts.new()
 		add_child(_prompts)
+	if room.definition.is_progression_room():
+		$RoomTitle.text = "—   %s   /   %s   —" % [room.definition.room_id.right(2), room.definition.title.to_upper()]
+		var title := create_tween()
+		title.tween_interval(2.2)
+		title.tween_property($RoomTitle, "modulate:a", 0.0, .6)
 	_prompts.method_changed.connect(_method_changed)
 	_bind_camera.call_deferred()
 	room.room_snapshot_changed.connect(_snapshot)
@@ -32,22 +38,32 @@ func _method_changed(_method: String) -> void:
 func _snapshot(snapshot: Dictionary) -> void:
 	_last_snapshot = snapshot.duplicate(true)
 	var controller := _prompts.method == "controller"
-	var controls := "Move: Left stick   Jump: South   Restart: North" if controller else "Move: WASD / arrows   Jump: Space   Restart: R"
+	var controls := "Stick move   South jump   North restart" if controller else "WASD / arrows move   Space jump   R restart"
 	var interact := "West" if controller else "E"
 	var room := get_parent() as RoomController
 	var view := room.camera_views.view_name() if room.camera_views != null else "Default"
-	$CameraView.text = "View: %s — %s" % [view, "LB / RB to rotate" if controller else "Q / C to rotate; 1 SE, 2 SW, 3 NW, 4 NE"]
-	$Panel/Status.text = "Bodies: %d/5   Oldest: %s   Prisoner #%d\n%s\n%s: pick up or place   Carrying: %s" % [
-		snapshot.body_count, "—" if snapshot.oldest_id.is_empty() else snapshot.oldest_id,
-		snapshot.subject_id, controls, interact, "none" if snapshot.held_body_id.is_empty() else snapshot.held_body_id + (" (NEXT TO GO)" if snapshot.held_body_id == snapshot.oldest_id else "")]
-
+	$CameraView.text = "%s    /    %s rotate\n%s   %s" % [view, "LB  RB" if controller else "Q  C", interact, "Pick up" if snapshot.held_body_id.is_empty() else "Place"]
+	var slots := ""
+	$Panel/Status.modulate = Color("ffcf74") if snapshot.body_count == 5 else Color.WHITE
+	for i in 5:
+		slots += ("☠" if i == 0 else "◆") if i < snapshot.body_count else "◇"
+		slots += "  "
+	$Panel/Status.text = "%s %d/5     Prisoner #%d     Deaths %d\n%s" % [slots, snapshot.body_count, snapshot.subject_id, _deaths, controls]
 	if snapshot.held_body_id.is_empty():
 		$PlacementState.text = ""
+
 
 func _death(event: Dictionary) -> void:
 	_deaths += 1
 	var quip: String = {"spikes": "A pointed argument.", "saw": "A cutting remark.", "anvil": "An uplifting career, briefly."}.get(event.get("hazard_kind", event.hazard_id), "Another valuable contribution.")
-	$Caption.text = "Prisoner #%d: %s  Deaths: %d" % [event.subject_id, quip, _deaths]
+	$Caption.text = "Prisoner #%d  •  %s" % [event.subject_id, quip]
+	if _caption_tween:
+		_caption_tween.kill()
+	$Caption.modulate.a = 1
+	_caption_tween = create_tween()
+	_caption_tween.tween_interval(1.6)
+	_caption_tween.tween_property($Caption, "modulate:a", 0.0, .4)
+	_snapshot(get_parent().state.snapshot())
 
 func _preview(result: Dictionary) -> void:
 	var reasons := {"OUT_OF_REACH": "Too far away", "BLOCKED_PATH": "Move around the obstacle",

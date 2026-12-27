@@ -4,8 +4,8 @@
 [resource]
 script = ExtResource("1")
 room_id = "room_04"
-title = "Out with the old"
-teaching_goal = "Keep useful new bodies; your sixth contribution retires the oldest."
+title = "The Foundry"
+teaching_goal = "The oldest body vanishes when a sixth arrives."
 scene = ExtResource("2")
 next_room_id = "room_05"
 camera_transform = Transform3D(0.70710678, -0.40860704, 0.57709642, 0, 0.81613759, 0.57785762, -0.70710678, -0.40860704, 0.57709642, 16, 16, 16)
@@ -16,4 +16,4 @@ hazard_ids = PackedStringArray("anvil", "route_spikes")
 plate_ids = PackedStringArray("exit_plate")
 exit_id = "exit"
 onboarding_cues = PackedStringArray("carry", "weight", "body_support", "limit", "anvil")
-solution_record = "res://specs/001-six-room-slice/room-solutions.md"
+solution_record = "res://specs/003-dungeon-overhaul/room-solutions.md"

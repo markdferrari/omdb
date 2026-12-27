@@ -2,7 +2,7 @@ extends Node3D
 ## Persistent arch, disappearing iron gate; owner still controls the solid blocker.
 const FRAME := preload("res://assets/art/kaykit_dungeon/wall_doorway.gltf")
 const GATE := preload("res://assets/art/kaykit_dungeon/wall_gated.gltf")
-const INV := preload("res://scripts/checks/art_inventory.gd")
+const BOUNDS := preload("res://scripts/art/model_bounds.gd")
 
 func configure(passage: Vector3) -> void:
 	var frame := Node3D.new()
@@ -22,7 +22,7 @@ func configure(passage: Vector3) -> void:
 	add_child(gate)
 	var model := GATE.instantiate()
 	gate.add_child(model)
-	var box: AABB = INV.inspect(model).bounds
+	var box: AABB = BOUNDS.measure(model)
 	model.scale = Vector3(passage.z/box.size.x,passage.y/box.size.y,passage.x/box.size.z)
 	model.position = -Vector3(box.get_center().x*model.scale.x,box.position.y*model.scale.y,box.get_center().z*model.scale.z)
 	set_open(false)

@@ -17,14 +17,14 @@ linked_plate_id = ""
 position = Vector3(6.2, 0, 0)
 [node name="HUD" parent="." instance=ExtResource("hud")]
 [node name="Dressing" parent="." instance=ExtResource("art")]
-[node name="Teaching" type="Label3D" parent="."]
-position = Vector3(-4, 0.1, 5)
-billboard = 1
-font_size = 26
-outline_size = 8
-text = "03 — Please stop the machinery\nRetrieve the jam body from the safe side, replace it and cross the stopped saw."
 [node name="Saw" parent="." instance=ExtResource("saw")]
 position = Vector3(0, 0, 0)
 hazard_id = "saw"
 [node name="SawWall" parent="." instance=ExtResource("wall")]
 position = Vector3(0, 0, 0)
+[node name="SecondSaw" parent="." instance=ExtResource("saw")]
+position = Vector3(3.5, 0, -2.5)
+hazard_id = "second_saw"
+[node name="SecondWall" parent="." instance=ExtResource("wall")]
+position = Vector3(3.5, 0, 0)
+passage_offset = -2.5

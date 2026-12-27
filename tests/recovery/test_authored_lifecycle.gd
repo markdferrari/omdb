@@ -26,7 +26,7 @@ func run(h: SceneTree) -> void:
 					await h.frames(2)
 					old._replace_subject.call_deferred(old.state.death_token)
 			elif scenario == "jammed":
-				helper.add_body(old, Vector3(-3, 0.245, 0))
+				helper.add_body(old, old.saws[0].position + Vector3.UP * 0.245)
 				await h.frames(30)
 				h.check(old.saws[0].jammed(), "EC09.authored_prepared_jam")
 			elif scenario == "placement":

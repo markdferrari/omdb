@@ -1,13 +1,13 @@
 extends Node3D
 ## Owner-fed cues only; the original plate remains the supporting surface.
 const TILE := preload("res://assets/art/kaykit_dungeon/floor_tile_large.gltf")
-const INV := preload("res://scripts/checks/art_inventory.gd")
+const BOUNDS := preload("res://scripts/art/model_bounds.gd")
 
 func configure(size: Vector3) -> void:
 	var slab := TILE.instantiate()
 	slab.name = "Slab"
 	add_child(slab)
-	var box: AABB = INV.inspect(slab).bounds
+	var box: AABB = BOUNDS.measure(slab)
 	var scale := Vector3(size.x/box.size.x,size.y/box.size.y,size.z/box.size.z)
 	slab.scale = scale
 	slab.position = -Vector3(box.get_center().x*scale.x,box.position.y*scale.y,box.get_center().z*scale.z)
@@ -38,5 +38,9 @@ func configure(size: Vector3) -> void:
 	set_active(false)
 
 func set_active(value: bool) -> void:
+	if is_node_ready() and $ActiveCue.visible != value:
+		var cue: Node3D = $ActiveCue if value else $IdleCue
+		cue.scale = Vector3(.82,1,.82)
+		cue.create_tween().tween_property(cue,"scale",Vector3.ONE,.22).set_trans(Tween.TRANS_BACK).set_ease(Tween.EASE_OUT)
 	$ActiveCue.visible = value
 	$IdleCue.visible = not value

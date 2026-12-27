@@ -4,8 +4,8 @@
 [resource]
 script = ExtResource("1")
 room_id = "room_01"
-title = "A valuable contribution"
-teaching_goal = "Death leaves a body that supports your next resurrection."
+title = "The Intake Crypt"
+teaching_goal = "A sacrifice leaves a stepping stone."
 scene = ExtResource("2")
 next_room_id = "room_02"
 camera_size = 21.0
@@ -15,4 +15,4 @@ spawn = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -5, 0.05, 0)
 hazard_ids = PackedStringArray("spikes")
 exit_id = "exit"
 onboarding_cues = PackedStringArray("sacrifice", "body_support", "jump")
-solution_record = "res://specs/001-six-room-slice/room-solutions.md"
+solution_record = "res://specs/003-dungeon-overhaul/room-solutions.md"

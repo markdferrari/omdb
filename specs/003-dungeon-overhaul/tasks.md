@@ -1,0 +1,5 @@
+- [x] Prove six routes, bypass protection and recovery.
+- [x] Integrate shared chamber, prop skins, prisoner feedback and menus.
+- [x] Capture all four camera views for each room at three window sizes with zero and five bodies.
+- [x] Smoke-test packaged Windows and macOS game resources through the Linux runtime.
+- [ ] Complete physical keyboard and gamepad trials, five-reviewer assessment, first-playthrough timing and native desktop checks before publication.

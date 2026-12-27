@@ -27,6 +27,8 @@ func apply_observations(observations: Array[Dictionary]) -> void:
 		_material.albedo_color = Color(0.2, 0.9, 0.6) if active() else Color(0.8, 0.55, 0.15)
 		if _cosmetic != null:
 			_cosmetic.set_active(active())
+			$Label.text = "%s  %d / %d" % [caption, weight(), required_weight]
+			$Label.modulate = Color("70ffd4") if active() else Color("ffcf68")
 
 func reconcile(room: RoomController) -> void:
 	var observations: Array[Dictionary] = []

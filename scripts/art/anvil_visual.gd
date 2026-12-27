@@ -22,6 +22,8 @@ func set_phase(phase: float, warning_seconds: float, cycle_seconds: float) -> vo
 		height = lerpf(0, 2.7, (phase-warning_seconds-.2)/1.0)
 	$Model.position.y = height
 	$Warning.visible = phase < warning_seconds
+	$Warning.scale.y = 1.0 + 3.0 * pow(phase / warning_seconds, 3) if phase < warning_seconds else 1.0
+	$State.modulate = Color("ffbd41") if phase < warning_seconds else Color("bbe5ff")
 	_warning_visible = phase < warning_seconds
 	_warning_remaining = maxf(0, warning_seconds-phase)
 	_update_label()

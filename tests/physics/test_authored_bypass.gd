@@ -40,12 +40,14 @@ func run(h: SceneTree) -> void:
 			# Isolate the exit partition on its far bank, and the taught saw in
 			# each combined room, so a later obstacle cannot hide an earlier bypass.
 			var barriers: Array[String] = []
-			if number != 3:
+			if number == 3:
+				barriers.append("SecondSaw")
+			else:
 				barriers.append("Exit")
 			if number >= 5:
 				barriers.append("Saw")
 			for obstacle in barriers:
-				for side in [-5.6, 2.5 if number == 6 and obstacle == "Exit" else 0.0, 5.6]:
+				for side in [-5.6, -2.5 if obstacle == "SecondSaw" else 2.5 if number == 6 and obstacle == "Exit" else 0.0, 5.6]:
 					var room: RoomController = definition.scene.instantiate()
 					room.initialize(trial + 1, definition)
 					h.root.add_child(room)
@@ -59,7 +61,7 @@ func run(h: SceneTree) -> void:
 							break
 						await h.frames(1)
 					h.check(not room.state.exit_consumed and room.player.position.x < barrier.position.x, "US5.isolated_%s_blocked.room%d.%.1f" % [obstacle, number, side])
-					if obstacle == "Saw" and side == 0:
+					if barrier is Buzzsaw and side == barrier.position.z:
 						h.check(not room.player.alive, "US5.combined_active_saw_blocks_jump")
 					else:
 						h.check(room.player.alive, "US5.closed_partition_blocks_walk_and_jump")

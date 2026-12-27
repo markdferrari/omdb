@@ -43,11 +43,17 @@ func _ready() -> void:
 	prompts.method_changed.connect(func(_method: String):
 		if menu != null and mode in [Mode.MENU, Mode.PAUSED, Mode.COMPLETE]:
 			menu.show_screen(menu.current_screen, true))
+	# Room HUD layers enter the tree later and must remain behind modal screens.
+	$UI.layer = 10
 	menu = MenuController.new()
 	menu.game = self
 	$UI.add_child(menu)
 	_notice = Label.new()
-	_notice.position = Vector2(24, 272)
+	_notice.set_anchors_and_offsets_preset(Control.PRESET_TOP_WIDE)
+	_notice.offset_top = 108
+	_notice.offset_bottom = 152
+	_notice.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
+	_notice.mouse_filter = Control.MOUSE_FILTER_IGNORE
 	_notice.add_theme_font_size_override("font_size", 22)
 	$UI.add_child(_notice)
 	notification.connect(_show_notice)
@@ -103,8 +109,6 @@ func activate_room(definition: RoomDefinition, persist: bool = true) -> Error:
 	_set_mode(Mode.PLAYING)
 	menu.show_screen("")
 	room_activated.emit(current_room_id, room_epoch)
-	if catalogue != null and catalogue.production:
-		notification.emit("Experiment %s — %s" % [current_room_id.right(2), definition.title])
 	return OK
 
 func request_activation(room_id: String) -> String:

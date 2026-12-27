@@ -1,5 +1,7 @@
 # Hazard artwork implementation evidence
 
+> Historical record. See [the dungeon overhaul](../003-dungeon-overhaul/validation.md) for current visuals, routes and verification.
+
 Date: 2026-10-09. Scope requested: Phases 1–3, T001–T022.
 T001–T021 complete; T022 human playable acceptance remains UNVERIFIED.
 Production hazard defaults and six-room dressing have not adopted candidate art.

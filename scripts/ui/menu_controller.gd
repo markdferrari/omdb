@@ -8,11 +8,41 @@ var _return_screen: String = "title"
 func _ready() -> void:
 	process_mode = Node.PROCESS_MODE_ALWAYS
 	set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
+	add_child(preload("res://scripts/ui/menu_backdrop.gd").new())
 	for screen in ["title", "pause", "settings", "completion"]:
 		var view: Control = load("res://scenes/ui/%s.tscn" % screen).instantiate()
 		add_child(view)
 		_views[screen] = view
 		view.hide()
+		var panel: PanelContainer = view.get_node("Panel")
+		panel.offset_left = -316
+		panel.offset_right = 316
+		panel.offset_top = -248
+		panel.offset_bottom = 248
+		var parchment := StyleBoxFlat.new()
+		parchment.bg_color = Color("20182a")
+		parchment.border_color = Color("deaa64")
+		parchment.set_border_width_all(4)
+		parchment.set_content_margin_all(32)
+		parchment.set_corner_radius_all(14)
+		parchment.shadow_size = 24
+		parchment.shadow_color = Color(0,0,0,.6)
+		panel.add_theme_stylebox_override("panel",parchment)
+		var items: VBoxContainer = view.get_node("Panel/Items")
+		items.alignment = BoxContainer.ALIGNMENT_CENTER
+		var heading := items.get_node_or_null("Heading") as Label
+		if heading == null:
+			heading = Label.new()
+			heading.text = "SOUND SETTINGS"
+			heading.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
+			items.add_child(heading)
+			items.move_child(heading,0)
+		if screen == "title":
+			heading.text = "OVER MY\nDEAD BODY"
+		elif screen == "completion":
+			heading.text = "YOU ESCAPED!"
+		heading.add_theme_font_size_override("font_size", 57 if screen == "title" else 38)
+		heading.add_theme_color_override("font_color", Color("ffd390"))
 		var controls: Array[Control] = []
 		for child in view.get_node("Panel/Items").get_children():
 			if child is Button or child is HSlider:
@@ -24,8 +54,8 @@ func _ready() -> void:
 			control.focus_previous = control.focus_neighbor_top
 			control.focus_next = control.focus_neighbor_bottom
 			var focus_style := StyleBoxFlat.new()
-			focus_style.bg_color = Color(0.12, 0.16, 0.2)
-			focus_style.border_color = Color(1, 0.85, 0.1)
+			focus_style.bg_color = Color("a42146")
+			focus_style.border_color = Color("ffcc77")
 			focus_style.set_border_width_all(4)
 			control.add_theme_stylebox_override("focus", focus_style)
 	_connect("title", "Start", game.continue_game)

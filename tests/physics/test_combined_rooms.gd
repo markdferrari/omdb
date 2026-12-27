@@ -116,13 +116,17 @@ func run(h: SceneTree) -> void:
 				h.check(not room.saws[0].jammed() and room.player.alive, "US5.room3.safe_retrieval_reactivates")
 				await _place(h, room, Vector3(-1.6, 0.05, 0))
 				h.check(room.saws[0].jammed(), "US5.room3.replacement_rejams")
+				await _pose(h, room, Vector3(1.45, 0.05, -2.5))
 				motion._world_input(room.player, Vector3.RIGHT)
-				motion._jump(room.player)
+				await h.frames(85)
+				h.check(room.saws[0].jammed() and room.saws[1].jammed(), "US5.independent_jams")
+				await _pose(h, room, Vector3(5.1, 0.05, 0))
+				motion._world_input(room.player, Vector3.RIGHT)
 				for frame in range(180):
 					if room.state.exit_consumed:
 						break
 					await h.frames(1)
-				h.check(room.state.exit_consumed and room.state.registry.count() == 1, "US5.room3.actual_crossing")
+				h.check(room.state.exit_consumed and room.state.registry.count() == 2, "US5.room3.actual_crossing")
 			else:
 				var oldest: String = ""
 				if number == 4:
@@ -134,13 +138,18 @@ func run(h: SceneTree) -> void:
 					await _pick(h, room, identity)
 					var plate: PressurePlate = room.get_node("ExitPlate")
 					var point := plate.position + Vector3(0.65 if unit == 0 else 2.55, 0.05, 0)
-					await _place(h, room, point, Vector3.LEFT)
+					if number >= 5:
+						var direction := Vector3.BACK if number == 5 else Vector3.FORWARD
+						point = plate.position + Vector3(-0.85 if unit == 0 else 0.85, 0.05, 0) - direction * 1.6
+						await _place(h, room, point, direction)
+					else:
+						await _place(h, room, point, Vector3.LEFT)
 				await _pose(h, room, room.get_node("Spawn").position)
 				h.check(room.get_node("ExitPlate").weight() == 2 and room.doors[0].is_open, "US5.room%d.remote_two_body_weight" % number)
 				if number >= 5:
 					var identity := await _sacrifice(h, room, number)
 					await _pick(h, room, identity)
-					await _place(h, room, Vector3(-4.6, 0.05, 0))
+					await _place(h, room, Vector3(room.saws[0].position.x - 1.6, 0.05, 0))
 					h.check(room.saws[0].jammed(), "US5.combined_persistent_jam")
 				if number >= 4:
 					var centres: Array = [-2.5, -0.1, 2.3] if number == 4 else [-0.5, 2.0]

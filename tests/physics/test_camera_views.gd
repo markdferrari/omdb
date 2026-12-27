@@ -42,7 +42,9 @@ func run(h: SceneTree) -> void:
 				var wall: Node3D = room.get_node(wall_name)
 				for child in wall.get_children():
 					if child is MeshInstance3D:
-						h.check(child.visible == (wall.position.dot(horizontal) <= 0), "CAM02.diagonal_foreground_cutaway")
+						var side: String = {"Wall0":"West", "Wall1":"East", "Wall2":"North", "FrontBoundary":"South"}[wall_name]
+						var dressed: Node3D = room.get_node("Dressing/GothicChamber/" + side)
+						h.check(not child.visible and dressed.visible == (wall.position.dot(horizontal) <= 0), "CAM02.diagonal_foreground_cutaway")
 					elif child is CollisionShape3D:
 						h.check(not child.disabled, "CAM02.all_boundaries_remain_solid")
 		var event := InputEventAction.new()
@@ -50,7 +52,7 @@ func run(h: SceneTree) -> void:
 		event.pressed = true
 		room.camera_views._unhandled_input(event)
 		h.check(room.camera_views.view_index == 0, "CAM02.wraps_to_authored_corner")
-		h.check(room.get_node("Exit/FrameTop").visible and room.get_node("Exit/FrameLeft").visible, "CAM01.exit_has_visible_frame")
+		h.check(room.get_node("Exit/Cosmetic/Frame").is_visible_in_tree(), "CAM01.exit_has_visible_frame")
 		room.retire()
 		room.queue_free()
 		await h.frames(2)

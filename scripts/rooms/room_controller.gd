@@ -402,7 +402,9 @@ func _update_carry_visual() -> void:
 		marker.position.y = 0.5
 		marker.billboard = BaseMaterial3D.BILLBOARD_ENABLED
 		marker.font_size = 40
-		marker.text = "NEXT TO GO"
+		marker.text = "☠"
+		marker.pixel_size = .023
+		marker.no_depth_test = true
 		marker.modulate = Color(1, 0.85, 0.05)
 		anchor.add_child(marker)
 	marker.visible = not state.held_body_id.is_empty() and state.held_body_id == state.registry.oldest_id()

@@ -1,0 +1,3 @@
+OMDB_TEST_RESULT {"failed":0,"passed":2869,"suites":{"state":2869}}
+OMDB_TEST_RESULT {"failed":0,"passed":10708,"suites":{"physics":10708}}
+OMDB_TEST_RESULT {"failed":0,"passed":1888,"suites":{"recovery":1888}}

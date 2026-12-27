@@ -7,6 +7,7 @@ var names_visible: bool = true:
 		if is_node_ready():
 			_update_label()
 const METAL := preload("res://resources/materials/hazard_metal.tres")
+var sparks: CPUParticles3D
 var stopped: bool = false
 
 func _ready() -> void:
@@ -14,7 +15,10 @@ func _ready() -> void:
 
 func set_jammed(value: bool, count: int) -> void:
 	stopped = value
+	if sparks != null:
+		sparks.emitting = not value
 	$JamIndicator.visible = value
+	$State.modulate = Color("74ffce") if value else Color("ff856d")
 	_contributor_count = count
 	_update_label()
 	# Only this instance's indicator changes; base materials remain immutable.
